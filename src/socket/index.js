@@ -4,6 +4,7 @@ const User = require('../models/User');
 const Conversation = require('../models/Conversation');
 const CanvasItem = require('../models/CanvasItem');
 const { initGameSockets } = require('../games/gameManager');
+const { initScribbleSockets } = require('../games/scribbleManager');
 
 const onlineSockets = new Map(); // userId -> Set<socketId>
 const activeCalls = new Map(); // userId -> { callId, partnerId }
@@ -83,6 +84,7 @@ const initSocket = (io) => {
     });
 
     initGameSockets(io, socket);
+    initScribbleSockets(io, socket);
 
     socket.on('canvas:cursor', ({ conversationId, x, y, active }) => {
       if (!conversationId) return;
