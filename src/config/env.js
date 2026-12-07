@@ -36,4 +36,11 @@ module.exports = {
     user: process.env.OtpVerifyUser || process.env.SMTP_USER,
     pass: process.env.OtpVerifyUserPassword || process.env.SMTP_PASS,
   },
+  turn: {
+    url: process.env.TURN_URL || '',
+    username: process.env.TURN_USERNAME || '',
+    credential: process.env.TURN_CREDENTIAL || '',
+    meteredDomain: process.env.METERED_DOMAIN || '',
+    meteredApiKey: process.env.METERED_API_KEY || '',
+  },
 };

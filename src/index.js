@@ -10,6 +10,7 @@ const authRoutes = require('./routes/auth');
 const userRoutes = require('./routes/users');
 const chatRoutes = require('./routes/chats');
 const canvasRoutes = require('./routes/canvas');
+const callRoutes = require('./routes/calls');
 
 const app = express();
 const server = http.createServer(app);
@@ -50,6 +51,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/chats', chatRoutes);
 app.use('/api/chats', canvasRoutes);
+app.use('/api/calls', callRoutes);
 
 app.use((err, _req, res, _next) => {
   if (err && err.name === 'MulterError') {
