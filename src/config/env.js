@@ -43,4 +43,5 @@ module.exports = {
     meteredDomain: process.env.METERED_DOMAIN || '',
     meteredApiKey: process.env.METERED_API_KEY || '',
   },
+  serperApiKey: (process.env.SERPER_API_KEY || '').trim(),
 };

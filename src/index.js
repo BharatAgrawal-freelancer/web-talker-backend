@@ -12,6 +12,7 @@ const chatRoutes = require('./routes/chats');
 const canvasRoutes = require('./routes/canvas');
 const callRoutes = require('./routes/calls');
 const gameRoutes = require('./routes/games');
+const watchRoutes = require('./routes/watch');
 
 const app = express();
 const server = http.createServer(app);
@@ -54,6 +55,7 @@ app.use('/api/chats', chatRoutes);
 app.use('/api/chats', canvasRoutes);
 app.use('/api/calls', callRoutes);
 app.use('/api/games', gameRoutes);
+app.use('/api/watch', watchRoutes);
 
 app.use((err, _req, res, _next) => {
   if (err && err.name === 'MulterError') {
